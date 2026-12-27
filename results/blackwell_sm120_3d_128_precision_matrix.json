@@ -1,0 +1,97 @@
+{
+  "status": "ok",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "vram_gb": 50.87,
+  "torch_version": "2.13.0+cu130",
+  "grid": [
+    128,
+    128,
+    128
+  ],
+  "total_voxels": 2097152,
+  "adjoint_3d_rel_err": 6.8e-15,
+  "baselines_fp64": {
+    "naive": {
+      "voxel_iou": 0.816472,
+      "far_side_iou": 0.678307,
+      "void_overcure_rate": 0.078974,
+      "max_void_dose": 1.916456,
+      "min_target_dose": 0.301306,
+      "dose_margin": -0.314602
+    },
+    "beer_lambert": {
+      "voxel_iou": 0.929359,
+      "far_side_iou": 0.929233,
+      "void_overcure_rate": 0.009747,
+      "max_void_dose": 1.169004,
+      "min_target_dose": 0.45249,
+      "dose_margin": -0.124042
+    }
+  },
+  "fista_3d_precision_matrix": {
+    "fp64": {
+      "steps": 180,
+      "total_s": 0.399,
+      "ms_per_iter": 2.217,
+      "gvoxels_per_s": 0.946,
+      "max_proj_diff_vs_fp64": 0.0,
+      "exact_fp64_optics_metrics": {
+        "voxel_iou": 0.995995,
+        "far_side_iou": 0.99262,
+        "void_overcure_rate": 0.0,
+        "max_void_dose": 0.901036,
+        "min_target_dose": 0.932961,
+        "dose_margin": 0.426622
+      }
+    },
+    "fp32_ieee": {
+      "steps": 180,
+      "total_s": 0.0731,
+      "ms_per_iter": 0.406,
+      "gvoxels_per_s": 5.162,
+      "max_proj_diff_vs_fp64": 0.000265,
+      "exact_fp64_optics_metrics": {
+        "voxel_iou": 0.995995,
+        "far_side_iou": 0.99262,
+        "void_overcure_rate": 0.0,
+        "max_void_dose": 0.901036,
+        "min_target_dose": 0.932962,
+        "dose_margin": 0.426622
+      }
+    },
+    "tf32": {
+      "steps": 180,
+      "total_s": 0.0688,
+      "ms_per_iter": 0.382,
+      "gvoxels_per_s": 5.484,
+      "max_proj_diff_vs_fp64": 0.015299,
+      "exact_fp64_optics_metrics": {
+        "voxel_iou": 0.995997,
+        "far_side_iou": 0.992625,
+        "void_overcure_rate": 0.0,
+        "max_void_dose": 0.901052,
+        "min_target_dose": 0.932917,
+        "dose_margin": 0.426527
+      }
+    },
+    "bf16": {
+      "steps": 180,
+      "total_s": 0.0513,
+      "ms_per_iter": 0.285,
+      "gvoxels_per_s": 7.362,
+      "max_proj_diff_vs_fp64": 6.15625,
+      "exact_fp64_optics_metrics": {
+        "voxel_iou": 0.990006,
+        "far_side_iou": 0.984822,
+        "void_overcure_rate": 0.005503,
+        "max_void_dose": 1.105073,
+        "min_target_dose": 0.861986,
+        "dose_margin": 0.234564
+      }
+    }
+  }
+}
