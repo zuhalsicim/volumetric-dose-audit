@@ -1,0 +1,112 @@
+{
+  "config": {
+    "nx": 80,
+    "nz": 80,
+    "width_mm": 8.0,
+    "depth_mm": 8.0,
+    "waist_mm": 0.13,
+    "rayleigh_mm": 2.4,
+    "alpha_sheet_inv_mm": 0.14,
+    "alpha_proj_inv_mm": 0.1,
+    "latent_decay_mm": 0.18,
+    "cure_threshold": 1.0,
+    "max_intensity": 7.0
+  },
+  "verification": {
+    "adjoint_inner_product_rel_err": 1.451e-15,
+    "finite_diff_grad_max_rel_err": 6.121e-08
+  },
+  "fista_initial_loss": 138.0731,
+  "fista_final_loss": 5.9814,
+  "methods": {
+    "naive": {
+      "voxel_iou": 0.67156,
+      "target_recall": 0.686535,
+      "void_overcure_rate": 0.04386,
+      "far_side_iou": 0.481671,
+      "min_target_dose": 0.34769,
+      "max_void_dose": 1.473933,
+      "dose_margin": -0.353608
+    },
+    "beer_lambert": {
+      "voxel_iou": 0.842894,
+      "target_recall": 0.84434,
+      "void_overcure_rate": 0.003509,
+      "far_side_iou": 0.842466,
+      "min_target_dose": 0.561735,
+      "max_void_dose": 1.123799,
+      "dose_margin": -0.273491
+    },
+    "adjoint_fista": {
+      "voxel_iou": 0.996998,
+      "target_recall": 0.996998,
+      "void_overcure_rate": 0.0,
+      "far_side_iou": 0.996569,
+      "min_target_dose": 0.943704,
+      "max_void_dose": 0.883069,
+      "dose_margin": 0.394222
+    }
+  },
+  "stage_sync_jitter": [
+    {
+      "shift_um": 0.0,
+      "voxel_iou": 0.996998,
+      "void_overcure_rate": 0.0,
+      "far_side_iou": 0.996569
+    },
+    {
+      "shift_um": 25.0,
+      "voxel_iou": 0.993139,
+      "void_overcure_rate": 0.0,
+      "far_side_iou": 0.990566
+    },
+    {
+      "shift_um": 50.0,
+      "voxel_iou": 0.919383,
+      "void_overcure_rate": 0.0,
+      "far_side_iou": 0.919383
+    },
+    {
+      "shift_um": 100.0,
+      "voxel_iou": 0.852029,
+      "void_overcure_rate": 0.107018,
+      "far_side_iou": 0.852707
+    },
+    {
+      "shift_um": 150.0,
+      "voxel_iou": 0.779014,
+      "void_overcure_rate": 0.107018,
+      "far_side_iou": 0.779014
+    },
+    {
+      "shift_um": 200.0,
+      "voxel_iou": 0.729097,
+      "void_overcure_rate": 0.210526,
+      "far_side_iou": 0.730454
+    }
+  ],
+  "float32_accumulation_audit": [
+    {
+      "substeps": 256,
+      "naive_f32_max_abs_err": 8.32e-06,
+      "kahan_f32_max_abs_err": 1.2e-07,
+      "naive_f32_voxel_flips": 0,
+      "kahan_f32_voxel_flips": 0
+    },
+    {
+      "substeps": 1024,
+      "naive_f32_max_abs_err": 3.199e-05,
+      "kahan_f32_max_abs_err": 1.2e-07,
+      "naive_f32_voxel_flips": 0,
+      "kahan_f32_voxel_flips": 0
+    },
+    {
+      "substeps": 4096,
+      "naive_f32_max_abs_err": 0.00012674,
+      "kahan_f32_max_abs_err": 1.2e-07,
+      "naive_f32_voxel_flips": 0,
+      "kahan_f32_voxel_flips": 0
+    }
+  ],
+  "elapsed_s": 0.229
+}
