@@ -29,6 +29,17 @@ Every figure below is computed deterministically by `python scripts/run_benchmar
 - **Axial stage-synchronization jitter (`Adjoint FISTA`):** shifting projector frames relative to the moving light sheet degrades voxel IoU from `0.9970` (`0 um`) to `0.9194` (`50 um`), `0.8520` (`100 um`, `10.7%` micro-channel overcure), and `0.7291` (`200 um`, `21.1%` overcure).
 - **Incremental `float32` vs Kahan dose accumulation:** summing `4,096` fine scan increments in naive `float32` accumulates `1.267e-4` max absolute dose drift compared to `1.20e-7` under Kahan-compensated `float32` (`1,056x` lower drift).
 
+### Full 3D `128 x 128 x 128` (`2,097,152` Voxels) CUDA Warp Benchmark
+
+Extending the exact operator to a full 3D microfluidic manifold (`3` branching cylindrical channels plus cross-manifold risers and a central suspended bead, `adjoint_3d_inner_product_rel_err = 1.443e-16`) via [scripts/run_3d_gpu_benchmark.py](scripts/run_3d_gpu_benchmark.py) on an `NVIDIA GeForce RTX 3050 Laptop GPU` (`sm_86`, `Warp 1.20.1`, raw results in [results/rtx3050_3d_128_summary.json](results/rtx3050_3d_128_summary.json)):
+
+| 3D Method (`128^3 = 2.1M` Voxels) | Overall Voxel IoU | Far-Side IoU | Void Overcure Rate | Max Void Dose | Dose Margin | GPU Time (`180` Steps) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Naive center-calibrated 3D slicing | `0.8165` | `0.6783` | `7.90%` | `1.916` | `-0.315` | baseline |
+| Analytical Beer-Lambert 3D gain | `0.9294` | `0.9292` | `0.97%` | `1.169` | `-0.124` | baseline |
+| Exact-adjoint 3D FISTA (`fp64`) | `0.9960` | `0.9926` | `0.00%` | `0.901` | `+0.427` | `8.04 s` (`44.7 ms/iter`) |
+| Exact-adjoint 3D FISTA (`fp32`, verified in `fp64` optics) | `0.9960` | `0.9926` | `0.00%` | `0.901` | `+0.427` | `6.24 s` (`34.7 ms/iter`) |
+
 ## Running Locally
 
 ```bash

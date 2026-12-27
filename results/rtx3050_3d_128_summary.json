@@ -1,0 +1,60 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "arch": 86,
+  "warp_version": "1.20.1",
+  "grid": [
+    128,
+    128,
+    128
+  ],
+  "total_voxels": 2097152,
+  "adjoint_3d_inner_product_rel_err": 1.443e-16,
+  "baselines_fp64": {
+    "naive": {
+      "voxel_iou": 0.816472,
+      "far_side_iou": 0.678307,
+      "void_overcure_rate": 0.078974,
+      "max_void_dose": 1.916456,
+      "min_target_dose": 0.301306,
+      "dose_margin": -0.314602
+    },
+    "beer_lambert": {
+      "voxel_iou": 0.929359,
+      "far_side_iou": 0.929233,
+      "void_overcure_rate": 0.009747,
+      "max_void_dose": 1.169004,
+      "min_target_dose": 0.45249,
+      "dose_margin": -0.124042
+    }
+  },
+  "adjoint_fista_fp64": {
+    "steps": 180,
+    "total_s": 8.0405,
+    "ms_per_iter": 44.67,
+    "gvoxels_per_s": 0.047,
+    "metrics": {
+      "voxel_iou": 0.995976,
+      "far_side_iou": 0.992583,
+      "void_overcure_rate": 0.0,
+      "max_void_dose": 0.901208,
+      "min_target_dose": 0.933802,
+      "dose_margin": 0.426634
+    }
+  },
+  "adjoint_fista_fp32": {
+    "steps": 180,
+    "total_s": 6.2395,
+    "ms_per_iter": 34.664,
+    "gvoxels_per_s": 0.06,
+    "fp32_over_fp64_speedup": 1.29,
+    "max_proj_diff_vs_fp64": 0.000964,
+    "exact_fp64_optics_metrics": {
+      "voxel_iou": 0.995976,
+      "far_side_iou": 0.992583,
+      "void_overcure_rate": 0.0,
+      "max_void_dose": 0.901208,
+      "min_target_dose": 0.933803,
+      "dose_margin": 0.426634
+    }
+  }
+}
