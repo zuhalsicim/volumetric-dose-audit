@@ -2,6 +2,8 @@
 
 Reproducible 2D `(x, z)` forward optics model, exact analytical adjoint inverse-dose optimizer, and synchronization/precision failure-mode audit for dual-color intersecting light-sheet volumetric photopolymerization.
 
+Interactive explorer: [Blackwell sm_120 Precision Atlas](https://zuhalsicimkaradavut.com/blackwell-atlas/) · Raw GPU dataset: [ZuhalSicim/blackwell-sciml-precision-bench](https://huggingface.co/datasets/ZuhalSicim/blackwell-sciml-precision-bench)
+
 ![Dual-color light-sheet inverse dose comparison](docs/volumetric_dose_comparison.svg)
 
 ## Physical Mechanism Modeled
