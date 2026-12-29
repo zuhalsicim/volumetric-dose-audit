@@ -1,5 +1,12 @@
 # volumetric-dose-audit
 
+<p>
+  <a href="https://github.com/zuhalsicim/volumetric-dose-audit/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/volumetric-dose-audit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://codecov.io/gh/zuhalsicim/volumetric-dose-audit"><img src="https://codecov.io/gh/zuhalsicim/volumetric-dose-audit/graph/badge.svg" alt="Codecov"></a>
+  <a href="https://codespaces.new/zuhalsicim/volumetric-dose-audit"><img src="https://img.shields.io/badge/Open_in-GitHub_Codespaces-black?logo=github" alt="Open in GitHub Codespaces"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache-2.0"></a>
+</p>
+
 Reproducible 2D `(x, z)` forward optics model, exact analytical adjoint inverse-dose optimizer, and synchronization/precision failure-mode audit for dual-color intersecting light-sheet volumetric photopolymerization.
 
 Interactive explorer: [Blackwell sm_120 Precision Atlas](https://zuhalsicimkaradavut.com/blackwell-atlas/) · Raw GPU dataset: [ZuhalSicim/blackwell-sciml-precision-bench](https://huggingface.co/datasets/ZuhalSicim/blackwell-sciml-precision-bench)
